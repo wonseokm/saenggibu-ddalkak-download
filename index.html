@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="robots" content="noindex" />
+  <title>상담일지 · 생기부 딸각</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <!-- 처음 화면: 로그인·비밀번호 -->
+  <section id="gate" class="gate hidden">
+    <div class="gatebox">
+      <div class="logo">📒</div>
+      <h1>상담일지</h1>
+      <p class="sub">생기부 딸각 확장 프로그램과 같은 상담일지를 폰에서 쓰고 봅니다.</p>
+      <div id="gStep1">
+        <button id="gLogin" class="big">G&nbsp; 구글 계정으로 연결</button>
+        <p class="note">기록은 선생님 구글 드라이브의 숨은 앱 폴더에 <b>동기화 비밀번호로 암호화</b>해서 저장합니다. 구글도, 만든 사람도 내용을 읽을 수 없습니다.</p>
+      </div>
+      <div id="gStep2" class="hidden">
+        <p id="gMsg" class="msg"></p>
+        <input id="gPw" type="password" placeholder="동기화 비밀번호" autocomplete="current-password" />
+        <input id="gPw2" type="password" class="hidden" placeholder="한 번 더" autocomplete="new-password" />
+        <label class="chk"><input id="gRemember" type="checkbox" checked /> 이 폰에서 기억하기</label>
+        <button id="gOpen" class="big">열기</button>
+      </div>
+      <p id="gErr" class="err"></p>
+    </div>
+  </section>
+
+  <!-- 앱 -->
+  <section id="app" class="hidden">
+    <header class="top">
+      <div class="tabs"><button data-v="edit" class="on">✏️ 작성</button><button data-v="list">📋 목록 <b id="nCount"></b></button></div>
+      <button id="syncBtn" class="sync" title="지금 동기화">☁</button>
+      <button id="menuBtn" class="iconb" title="메뉴">⋯</button>
+    </header>
+    <div id="syncLine" class="syncline"></div>
+    <div id="menu" class="menu hidden">
+      <button id="mSync">지금 동기화</button>
+      <button id="mLock">잠그기 (비밀번호 다시 묻기)</button>
+      <button id="mLogout">구글 연결 끊기</button>
+    </div>
+
+    <!-- 작성 -->
+    <main id="vEdit" class="view">
+      <div class="row"><input type="date" id="eDate" /><span id="eDateNote" class="dnote"></span><span class="grow"></span><button id="eFollowBtn" class="pill">🔔 다음 상담 알림</button></div>
+      <div id="eFollowRow" class="row hidden"><span class="lbl">다음 상담</span><input type="date" id="eFollow" /><input id="eFollowMemo" placeholder="메모(선택)" /></div>
+      <div class="stubox" id="eStu"><span id="eChips"></span><span id="eStuPh" class="ph">학생 고르기 (첫 학생이 상담 대상)</span></div>
+      <label id="eAllTw" class="chk hidden"><input type="checkbox" id="eAllT" /> 모두 상담 대상 <small>(상담현황에 학생마다 1건씩)</small></label>
+      <div class="seg kinds" id="eKind"></div>
+      <div class="tags" id="eTags"></div>
+      <div class="txtw"><textarea id="eText" rows="6" placeholder="있었던 일, 나눈 이야기, 약속한 것"></textarea><button id="eMic" class="mic" title="말로 입력">🎤</button></div>
+      <div class="phr" id="ePhr"></div>
+      <div class="btns"><button id="eDel" class="ghost danger hidden">삭제</button><span class="grow"></span><button id="eNew" class="ghost">새 상담일지 작성</button><button id="eSave" class="primary">저장</button></div>
+    </main>
+
+    <!-- 목록 -->
+    <main id="vList" class="view hidden">
+      <div class="search"><input id="lQ" type="search" placeholder="키워드 또는 @학생이름" /></div>
+      <div class="filters" id="lF"><button data-f="all" class="on">전체</button><button data-f="follow">🔔 확인할 일</button><button data-f="todo">나이스 미입력</button></div>
+      <div id="lItems"></div>
+    </main>
+  </section>
+
+  <!-- 학생 고르기 -->
+  <div id="stuSheet" class="sheetbg hidden">
+    <div class="sheet">
+      <div class="sh-head"><b>학생 고르기</b><span class="muted">이름 = 1명 · 체크 = 여러 명</span><button id="stuClose" class="iconb">✕</button></div>
+      <input id="stuQ" placeholder="이름·번호 찾기 (없으면 직접 넣기)" />
+      <div id="stuGrid" class="stugrid"></div>
+      <div class="sh-foot"><span id="stuN" class="muted"></span><span class="grow"></span><button id="stuOk" class="primary">확인</button></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="https://accounts.google.com/gsi/client" async></script>
+  <script src="sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
