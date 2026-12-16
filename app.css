@@ -119,3 +119,6 @@ textarea:focus, input:focus { outline: none; border-color: var(--brand); }
 #eDate { flex: 0 1 auto; min-width: 0; width: 150px; padding-left: 10px; padding-right: 6px; }
 #eDateNote { white-space: nowrap; font-size: 13px; }
 #eFollowBtn { flex: none; white-space: nowrap; padding: 6px 10px; font-size: 13px; }
+/* 동기화 중: 도는 대신 구름이 살짝 떠오르며 숨쉬듯 */
+.sync.spin { animation: syncbreathe 1.6s ease-in-out infinite; }
+@keyframes syncbreathe { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: .45; transform: translateY(-2px); } }
