@@ -122,3 +122,19 @@ textarea:focus, input:focus { outline: none; border-color: var(--brand); }
 /* 동기화 중: 도는 대신 구름이 살짝 떠오르며 숨쉬듯 */
 .sync.spin { animation: syncbreathe 1.6s ease-in-out infinite; }
 @keyframes syncbreathe { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: .45; transform: translateY(-2px); } }
+
+/* 기록 보기 */
+.rcard { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.rhead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rdate { font-size: 18px; font-weight: 800; color: #c2410c; }
+.rkind { background: var(--brand-soft); color: #4338ca; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 8px; }
+.rstu, .rtags { display: flex; flex-wrap: wrap; gap: 6px; }
+.rtext { white-space: pre-wrap; background: #fafafa; border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-height: 90px; font-size: 15px; line-height: 1.6; }
+.rfol { color: var(--amber); font-weight: 600; font-size: 14px; }
+.rstat { display: flex; gap: 8px; flex-wrap: wrap; }
+.rstat span { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+.rstat .ok { background: #ecfdf3; color: var(--green); }
+.rstat .todo { background: #fff7ed; color: #c2410c; }
+.rgic { background: #ecfdf3; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.6; color: #14532d; }
+.rgic b { display: block; color: var(--green); font-size: 13px; margin-bottom: 4px; }
+#vRead .btns { margin-top: 14px; }
