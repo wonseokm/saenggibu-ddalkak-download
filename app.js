@@ -138,9 +138,9 @@
     draft = newDraft(); editId = null; render(); syncUi();
     doSync(false);
   }
-  function setView(v) { view = v; document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.v === v)); $('vEdit').classList.toggle('hidden', v !== 'edit'); $('vList').classList.toggle('hidden', v !== 'list'); render(); }
+  function setView(v) { view = v; document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.v === (v === 'read' ? 'list' : v))); $('vEdit').classList.toggle('hidden', v !== 'edit'); $('vList').classList.toggle('hidden', v !== 'list'); $('vRead').classList.toggle('hidden', v !== 'read'); render(); }
   document.querySelector('.tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) setView(b.dataset.v); });
-  function render() { if (!S) return; $('nCount').textContent = C().logs.length || ''; if (view === 'edit') renderEdit(); else renderList(); }
+  function render() { if (!S) return; $('nCount').textContent = C().logs.length || ''; if (view === 'edit') renderEdit(); else if (view === 'read') renderRead(); else renderList(); }
 
   function dateNote(s) { const d = new Date(s + 'T00:00'); const diff = Math.round((new Date(today() + 'T00:00') - d) / 864e5); return `(${WD[d.getDay()]})${diff === 0 ? ' · 오늘' : diff === 1 ? ' · 어제' : ''}`; }
   function renderEdit() {
@@ -263,6 +263,28 @@
   $('lItems').addEventListener('click', (e) => {
     const c = e.target.closest('.card'); if (!c) return;
     const L = C().logs.find((x) => x.id === c.dataset.id); if (!L) return;
+    readId = L.id; setView('read'); window.scrollTo(0, 0);
+  });
+  // 기록 보기 (확장 프로그램처럼: 먼저 보기, [수정하기]를 눌러야 고치기)
+  let readId = null;
+  function renderRead() {
+    const L = C().logs.find((x) => x.id === readId);
+    if (!L) { setView('list'); return; }
+    const d = new Date(L.date + 'T00:00');
+    const k = KINDS[L.kind];
+    $('rBody').innerHTML = `<div class="rcard">
+      <div class="rhead"><span class="rdate">${Number(L.date.slice(5, 7))}월 ${Number(L.date.slice(8))}일 (${WD[d.getDay()]})</span>${k ? `<span class="rkind">${k} 상담${L.kind === 'parent' ? (L.media === '02' ? '·전화' : '·면담') : ''} · ${L.min || 20}분</span>` : ''}</div>
+      <div class="rstu">${L.stus.map((s) => `<span class="chip main">${s.no ? s.no + '. ' : ''}${esc(s.name)}</span>`).join('')}</div>
+      ${(L.tags || []).length ? `<div class="rtags">${L.tags.map((t) => `<span class="badge tag">#${esc(t)}</span>`).join('')}</div>` : ''}
+      <div class="rtext">${esc(L.text || '(내용 없음)')}</div>
+      ${L.follow ? `<div class="rfol">🔔 다음 상담 ${Number(L.follow.slice(5, 7))}/${Number(L.follow.slice(8))}${L.followMemo ? ' · ' + esc(L.followMemo) : ''}${L.followDone ? ' (확인 끝)' : ''}</div>` : ''}
+      <div class="rstat"><span class="${L.neis ? 'ok' : 'todo'}">상담현황 ${L.neis ? '입력됨 ✓' : '미입력'}</span><span class="${L.gic ? 'ok' : 'todo'}">누가기록 ${L.gic ? '입력됨 ✓' : '미입력'}</span></div>
+      ${L.gic && L.gic.text ? `<div class="rgic"><b>누가기록에 넣은 문장</b>${esc(L.gic.text)}</div>` : ''}
+    </div>`;
+  }
+  $('rBack').addEventListener('click', () => setView('list'));
+  $('rEdit').addEventListener('click', () => {
+    const L = C().logs.find((x) => x.id === readId); if (!L) return;
     editId = L.id; kindManual = true; followOpen = false;
     draft = JSON.parse(JSON.stringify({ date: L.date, stus: L.stus, tags: L.tags || [], kind: L.kind || '', media: L.media || '01', min: L.min || 20, text: L.text || '', follow: L.follow || '', followMemo: L.followMemo || '', allT: !!L.allT }));
     setView('edit'); window.scrollTo(0, 0);
