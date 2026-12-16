@@ -286,7 +286,7 @@
 
   // 시작
   (async () => {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
     const hasState = !!(await kv('get', 'state'));
     if (!hasState) { gate(1); return; }
     const pw = await recallPw();
