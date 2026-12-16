@@ -140,7 +140,14 @@
   }
   function setView(v) { view = v; document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.v === (v === 'read' ? 'list' : v))); $('vEdit').classList.toggle('hidden', v !== 'edit'); $('vList').classList.toggle('hidden', v !== 'list'); $('vRead').classList.toggle('hidden', v !== 'read'); render(); }
   document.querySelector('.tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) setView(b.dataset.v); });
-  function render() { if (!S) return; $('nCount').textContent = C().logs.length || ''; if (view === 'edit') renderEdit(); else if (view === 'read') renderRead(); else renderList(); }
+  // 홈 화면 아이콘에 오늘까지 확인할 일 수 (지원하는 폰에서만, 앱을 열 때마다 갱신)
+  function appBadge() {
+    try {
+      const n = C().logs.filter((L) => isDue(L)).length;
+      if ('setAppBadge' in navigator) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+    } catch (e) { /* 무시 */ }
+  }
+  function render() { if (!S) return; appBadge(); $('nCount').textContent = C().logs.length || ''; if (view === 'edit') renderEdit(); else if (view === 'read') renderRead(); else renderList(); }
 
   function dateNote(s) { const d = new Date(s + 'T00:00'); const diff = Math.round((new Date(today() + 'T00:00') - d) / 864e5); return `(${WD[d.getDay()]})${diff === 0 ? ' · 오늘' : diff === 1 ? ' · 어제' : ''}`; }
   function renderEdit() {
