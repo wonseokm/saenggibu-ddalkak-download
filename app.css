@@ -138,3 +138,5 @@ textarea:focus, input:focus { outline: none; border-color: var(--brand); }
 .rgic { background: #ecfdf3; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.6; color: #14532d; }
 .rgic b { display: block; color: var(--green); font-size: 13px; margin-bottom: 4px; }
 #vRead .btns { margin-top: 14px; }
+
+.badge.fol { background: #fffbeb; color: #b45309; }
