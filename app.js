@@ -254,7 +254,7 @@
     $('lItems').innerHTML = list.map((L) => {
       const head = L.date !== last ? `<div class="dhead">${Number(L.date.slice(5, 7))}월 ${Number(L.date.slice(8))}일 (${WD[new Date(L.date + 'T00:00').getDay()]})</div>` : '';
       last = L.date;
-      const b = [L.kind ? `<span class="badge">${KINDS[L.kind]}</span>` : '', L.kind ? (L.neis ? '<span class="badge ok">나이스 ✓</span>' : '<span class="badge warn">나이스 미입력</span>') : '', isDue(L) ? `<span class="badge warn">🔔 ${esc(L.followMemo || '확인할 일')}</span>` : '', ...(L.tags || []).map((t) => `<span class="badge tag">${esc(t)}</span>`)].join('');
+      const b = [L.kind ? `<span class="badge">${KINDS[L.kind]}</span>` : '', L.kind ? (L.neis ? '<span class="badge ok">나이스 ✓</span>' : '<span class="badge warn">나이스 미입력</span>') : '', L.follow && !L.followDone ? `<span class="badge ${isDue(L) ? 'warn' : 'fol'}">🔔 ${Number(L.follow.slice(5, 7))}/${Number(L.follow.slice(8))}${L.followMemo ? ' ' + esc(L.followMemo.slice(0, 14)) : ''}</span>` : '', ...(L.tags || []).map((t) => `<span class="badge tag">${esc(t)}</span>`)].join('');
       return head + `<div class="card" data-id="${L.id}"><div class="who">${esc(L.stus[0] ? L.stus[0].name : '')}<span>${L.stus.slice(1).map((s) => ', ' + esc(s.name)).join('')}</span></div><div class="t">${esc(L.text || '')}</div><div class="badges">${b}</div></div>`;
     }).join('') || '<div class="empty">기록이 없습니다.</div>';
   }
