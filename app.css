@@ -107,3 +107,15 @@ textarea:focus, input:focus { outline: none; border-color: var(--brand); }
 
 .toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: #18181b; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; z-index: 50; max-width: 90vw; text-align: center; }
 .toast.bad { background: var(--red); }
+
+/* 상담 종류: 화면에서 숨김 (내용을 보고 자동으로 정해 기록) — 확장 프로그램과 같게 */
+#eKind { display: none; }
+/* 태그: 작게 한 줄, 옆으로 밀어서 봄 */
+.tags { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 5px; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+.tags::-webkit-scrollbar { display: none; }
+.tags button { flex: none; padding: 4px 10px; font-size: 12.5px; white-space: nowrap; }
+/* 날짜 줄: 한 줄에 (날짜 · 요일 · 알림) */
+.row:has(#eDate) { flex-wrap: nowrap; gap: 6px; }
+#eDate { flex: 0 1 auto; min-width: 0; width: 150px; padding-left: 10px; padding-right: 6px; }
+#eDateNote { white-space: nowrap; font-size: 13px; }
+#eFollowBtn { flex: none; white-space: nowrap; padding: 6px 10px; font-size: 13px; }
