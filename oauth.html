@@ -20,7 +20,7 @@
   if (h.get('access_token') || h.get('error')) {
     const ext = h.get('state') || '';
     history.replaceState(null, '', location.pathname); // 주소창에서 열쇠를 지움
-    if (h.get('error')) { m.textContent = '구글 연결이 취소되었습니다. 이 창을 닫아 주세요.'; return; }
+    if (h.get('error')) { m.textContent = '구글 연결이 취소되었습니다. 이 창을 닫아 주세요.'; if (/^[a-p]{32}$/.test(ext) && window.chrome && chrome.runtime && chrome.runtime.sendMessage) chrome.runtime.sendMessage(ext, { type: 'sgbTokenErr', error: h.get('error') }, function () { void chrome.runtime.lastError; }); return; }
     if (!/^[a-p]{32}$/.test(ext) || !(window.chrome && chrome.runtime && chrome.runtime.sendMessage)) { m.textContent = '확장 프로그램을 찾지 못했습니다. 크롬에서 생기부 딸각의 [구글 연결] 버튼으로 다시 열어 주세요.'; return; }
     chrome.runtime.sendMessage(ext, { type: 'sgbToken', token: h.get('access_token'), exp: Date.now() + (Number(h.get('expires_in')) || 3600) * 1000 }, function () {
       if (chrome.runtime.lastError) { m.textContent = '확장 프로그램에 전하지 못했습니다. 확장 프로그램을 최신으로 바꾼 뒤 다시 해 주세요.'; return; }
