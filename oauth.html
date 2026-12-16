@@ -4,14 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
-<title>구글 연결 · 생기부 딸각</title>
+<title>구글 연결 · 생기부 딸깍</title>
 <style>body{font:15px/1.6 -apple-system,"Malgun Gothic",sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;color:#27272a;text-align:center}p{max-width:340px}</style>
 </head>
 <body>
 <p id="m">구글에 연결하는 중…</p>
 <script src="sync.js"></script>
 <script>
-// 생기부 딸각 확장 프로그램의 구글 로그인 창.
+// 생기부 딸깍 확장 프로그램의 구글 로그인 창.
 // ?ext=확장ID 로 열리면 구글 로그인으로 보내고, 돌아오면(#access_token) 그 확장 프로그램에만 열쇠를 넘기고 창을 닫음.
 (function () {
   const m = document.getElementById('m');
@@ -21,7 +21,7 @@
     const ext = h.get('state') || '';
     history.replaceState(null, '', location.pathname); // 주소창에서 열쇠를 지움
     if (h.get('error')) { m.textContent = '구글 연결이 취소되었습니다. 이 창을 닫아 주세요.'; if (/^[a-p]{32}$/.test(ext) && window.chrome && chrome.runtime && chrome.runtime.sendMessage) chrome.runtime.sendMessage(ext, { type: 'sgbTokenErr', error: h.get('error') }, function () { void chrome.runtime.lastError; }); return; }
-    if (!/^[a-p]{32}$/.test(ext) || !(window.chrome && chrome.runtime && chrome.runtime.sendMessage)) { m.textContent = '확장 프로그램을 찾지 못했습니다. 크롬에서 생기부 딸각의 [구글 연결] 버튼으로 다시 열어 주세요.'; return; }
+    if (!/^[a-p]{32}$/.test(ext) || !(window.chrome && chrome.runtime && chrome.runtime.sendMessage)) { m.textContent = '확장 프로그램을 찾지 못했습니다. 크롬에서 생기부 딸깍의 [구글 연결] 버튼으로 다시 열어 주세요.'; return; }
     chrome.runtime.sendMessage(ext, { type: 'sgbToken', token: h.get('access_token'), exp: Date.now() + (Number(h.get('expires_in')) || 3600) * 1000 }, function () {
       if (chrome.runtime.lastError) { m.textContent = '확장 프로그램에 전하지 못했습니다. 확장 프로그램을 최신으로 바꾼 뒤 다시 해 주세요.'; return; }
       m.textContent = '연결되었습니다. 이 창은 저절로 닫힙니다.'; setTimeout(function () { window.close(); }, 600);
@@ -29,7 +29,7 @@
     return;
   }
   const ext = q.get('ext') || '';
-  if (!/^[a-p]{32}$/.test(ext)) { m.textContent = '이 페이지는 생기부 딸각 확장 프로그램이 여는 로그인 창입니다.'; return; }
+  if (!/^[a-p]{32}$/.test(ext)) { m.textContent = '이 페이지는 생기부 딸깍 확장 프로그램이 여는 로그인 창입니다.'; return; }
   if (!SYNC_CLIENT_ID) { m.textContent = '아직 구글 연결 설정이 되지 않았습니다.'; return; }
   const p = new URLSearchParams({ client_id: SYNC_CLIENT_ID, redirect_uri: location.origin + location.pathname, response_type: 'token', scope: SYNC_SCOPE, state: ext, include_granted_scopes: 'true' });
   if (q.get('prompt')) p.set('prompt', q.get('prompt'));
