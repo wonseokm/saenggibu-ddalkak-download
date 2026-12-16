@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-maskable-192.png" />
-  <link rel="stylesheet" href="app.css?v=5" />
+  <link rel="stylesheet" href="app.css?v=6" />
 </head>
 <body>
   <!-- 처음 화면: 로그인·비밀번호 -->
@@ -59,6 +59,12 @@
       <div class="btns"><button id="eDel" class="ghost danger hidden">삭제</button><span class="grow"></span><button id="eNew" class="ghost">새 상담일지 작성</button><button id="eSave" class="primary">저장</button></div>
     </main>
 
+    <!-- 기록 보기 -->
+    <main id="vRead" class="view hidden">
+      <div id="rBody"></div>
+      <div class="btns"><button id="rBack" class="ghost">← 목록</button><span class="grow"></span><button id="rEdit" class="primary">✏️ 수정하기</button></div>
+    </main>
+
     <!-- 목록 -->
     <main id="vList" class="view hidden">
       <div class="search"><input id="lQ" type="search" placeholder="키워드 또는 @학생이름" /></div>
@@ -80,6 +86,6 @@
   <div id="toast" class="toast hidden"></div>
   <script src="https://accounts.google.com/gsi/client" async></script>
   <script src="sync.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
