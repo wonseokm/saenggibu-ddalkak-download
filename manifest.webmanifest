@@ -1,7 +1,7 @@
 {
-  "name": "상담일지 · 생기부 딸각",
+  "name": "상담일지 · 생기부 딸깍",
   "short_name": "상담일지",
-  "description": "생기부 딸각 확장 프로그램과 구글 드라이브로 이어지는 상담일지",
+  "description": "생기부 딸깍 확장 프로그램과 구글 드라이브로 이어지는 상담일지",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
