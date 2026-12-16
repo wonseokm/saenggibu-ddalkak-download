@@ -6,7 +6,7 @@ const SYNC_FILE = 'counsel-sync.json';
 const SYNC_ITER = 300000;
 const SYNC_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
 // 구글 클라우드에서 만든 'OAuth 클라이언트 ID'(공개돼도 되는 값). 설정 전이면 빈 문자열
-const SYNC_CLIENT_ID = '';
+const SYNC_CLIENT_ID = '35840077056-0gnrqtgfr1uepin52rjsd22jfrr67io8.apps.googleusercontent.com';
 // 확장 프로그램용 구글 로그인 창(?ext=확장ID로 열면 로그인 뒤 열쇠를 확장에 넘김)
 const SYNC_REDIRECT = 'https://wonseokm.github.io/saenggibu-ddalkak-download/oauth.html';
 
