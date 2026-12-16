@@ -150,9 +150,8 @@
     $('eFollowRow').classList.toggle('hidden', !showF); $('eFollowBtn').classList.toggle('on', showF);
     $('eFollowBtn').textContent = d.follow ? `🔔 ${Number(d.follow.slice(5, 7))}/${Number(d.follow.slice(8))} 상담` : '🔔 다음 상담 알림';
     $('eFollow').value = d.follow || ''; $('eFollowMemo').value = d.followMemo || '';
-    $('eChips').innerHTML = d.stus.map((s, i) => { const t = i === 0 || d.allT; return `<span class="chip ${t ? 'main' : ''}" data-i="${i}">${s.no ? s.no + '. ' : ''}${esc(s.name)}${t && d.stus.length > 1 ? ' <small>대상</small>' : ''}<b data-rm="${i}">✕</b></span>`; }).join('');
+    $('eChips').innerHTML = d.stus.map((s, i) => `<span class="chip main" data-i="${i}">${s.no ? s.no + '. ' : ''}${esc(s.name)}<b data-rm="${i}">✕</b></span>`).join('');
     $('eStuPh').classList.toggle('hidden', d.stus.length > 0);
-    $('eAllTw').classList.toggle('hidden', d.stus.length < 2); $('eAllT').checked = !!d.allT;
     $('eKind').innerHTML = Object.entries(KINDS).map(([k, v]) => `<button data-k="${k}" class="${d.kind === k ? 'on' : ''}">${v}</button>`).join('');
     $('eTags').innerHTML = C().tags.map((t) => `<button data-t="${esc(t)}" class="${d.tags.includes(t) ? 'on' : ''}"># ${esc(t)}</button>`).join('');
     if (document.activeElement !== $('eText')) $('eText').value = d.text;
@@ -166,9 +165,8 @@
   $('eFollowMemo').addEventListener('input', (e) => { draft.followMemo = e.target.value; });
   $('eChips').addEventListener('click', (e) => {
     const rm = e.target.closest('[data-rm]'); if (rm) { e.stopPropagation(); draft.stus.splice(Number(rm.dataset.rm), 1); renderEdit(); return; }
-    const c = e.target.closest('.chip'); if (c && Number(c.dataset.i) > 0) { e.stopPropagation(); const [s] = draft.stus.splice(Number(c.dataset.i), 1); draft.stus.unshift(s); renderEdit(); }
+    if (e.target.closest('.chip')) e.stopPropagation();
   });
-  $('eAllT').addEventListener('change', (e) => { draft.allT = e.target.checked; renderEdit(); });
   $('eKind').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; draft.kind = draft.kind === b.dataset.k ? '' : b.dataset.k; kindManual = true; renderEdit(); });
   $('eTags').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; draft.tags = draft.tags.includes(t) ? draft.tags.filter((x) => x !== t) : [...draft.tags, t]; renderEdit(); });
   $('eText').addEventListener('input', (e) => { draft.text = e.target.value; if (!kindManual) { const k = guessKind(draft.text); if (k !== draft.kind) { draft.kind = k; renderEdit(); } } });
